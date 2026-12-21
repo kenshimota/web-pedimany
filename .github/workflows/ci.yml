@@ -1,0 +1,80 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+      - dev
+    tags:
+      - "*"
+  pull_request:
+    branches:
+      - main
+      - dev
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: contabo
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run verify
+
+  deploy:
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: test
+    runs-on: contabo
+    concurrency:
+      group: deploy-pedimany-web
+      cancel-in-progress: false
+    env:
+      IMAGE: pedimany-web
+      CONTAINER: pedimany-web
+      NETWORK: strixcryptoapp
+      HOST_PORT: "3005"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate release tag
+        run: .opencode/skills/deploy-contabo/scripts/validate-tag.sh "${{ github.ref_name }}"
+
+      - name: Build image
+        run: |
+          set -euo pipefail
+          docker build \
+            --build-arg VERSION="${{ github.ref_name }}" \
+            --build-arg VITE_API_BASE_URL=/ \
+            -t "$IMAGE:${{ github.ref_name }}" \
+            -t "$IMAGE:latest" .
+
+      - name: Recreate container
+        run: |
+          set -euo pipefail
+          docker rm -f "$CONTAINER" >/dev/null 2>&1 || true
+          docker run -d \
+            --name "$CONTAINER" \
+            --restart unless-stopped \
+            --network "$NETWORK" \
+            -p "127.0.0.1:${HOST_PORT}:80" \
+            "$IMAGE:${{ github.ref_name }}"
+
+      - name: Healthcheck
+        run: |
+          set -euo pipefail
+          for attempt in $(seq 1 30); do
+            if curl -fsS "http://127.0.0.1:${HOST_PORT}/" >/dev/null; then
+              echo "Deployment successful!"
+              exit 0
+            fi
+            sleep 2
+          done
+          docker logs --tail 100 "$CONTAINER"
+          exit 1
