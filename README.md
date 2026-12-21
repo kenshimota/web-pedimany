@@ -57,6 +57,14 @@ La URL base se configura con `VITE_API_BASE_URL` y se valida al iniciar la app: 
 - Los iconos PWA viven en `public/icons/` y se generan con `npm run icons:generate` desde `public/brand/pedimany-icon.png`.
 - Los tokens de color y tipografía están en `src/styles/tokens.css`; la guía de marca completa está en [docs/DESIGN.md](docs/DESIGN.md).
 
+## Pipeline de despliegue
+
+El workflow `.github/workflows/ci.yml` ejecuta `npm run verify` en cada pull request y push a `dev`/`main`, y despliega al publicar un tag con formato `X.Y.Z` donde cada componente va de `0` a `99` (por ejemplo `0.0.1`; sin prefijo `v` ni sufijos). El skill `.opencode/skills/deploy-contabo/SKILL.md` documenta el flujo y sus scripts calculan la siguiente versión con acarreo.
+
+El job `deploy` corre en el runner self-hosted con label `contabo`, construye la imagen `pedimany-web:X.Y.Z` (y `:latest`) con `VITE_API_BASE_URL=/`, recrea el contenedor `pedimany-web` en la red `strixcryptoapp` escuchando en `127.0.0.1:3005:80` y verifica `GET /`.
+
+Nginx en `https://pedimany.strixcryptoapp.site` enruta `/api` hacia la API en `127.0.0.1:3004` y el resto de rutas hacia este contenedor en `127.0.0.1:3005`.
+
 ## Flujo de trabajo
 
 Las convenciones de código, dominio y el flujo de issues y PRs están documentados en [AGENTS.md](AGENTS.md).

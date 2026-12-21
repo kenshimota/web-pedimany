@@ -1,0 +1,14 @@
+node_modules
+dist
+coverage
+.git
+.github
+.gitignore
+.opencode
+.env
+.env.*
+*.log
+*.md
+docs
+Dockerfile
+.dockerignore

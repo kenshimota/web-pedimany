@@ -8,6 +8,7 @@
 - Brand identity tokens in `src/styles/tokens.css`; brand assets in `public/brand/`.
 - Consumes the REST API from the separate repository `kenshimota/api-pedimany` under `/api/v1`.
 - API base URL and dev proxy configured via `.env` (`VITE_API_BASE_URL`, `VITE_API_PROXY_TARGET`); `.env.example` documents them.
+- CI/CD in `.github/workflows/ci.yml`: tests on PR/push with `npm run verify`; tag deploy builds the `pedimany-web` Docker image with `VITE_API_BASE_URL=/`, recreates the container on `127.0.0.1:3005:80` in network `strixcryptoapp`, and checks `/`. Production domain `pedimany.strixcryptoapp.site` proxies `/api` to the API and other routes to this frontend.
 - Commands: `npm install`, `npm run dev`, `npm run build`, `npm run preview`, `npm run typecheck`, `npm run lint`, `npm run format`, `npm run format:check`, `npm test`, `npm run icons:generate`, `npm run verify`.
 
 ## Project conventions
@@ -31,7 +32,7 @@
 ## Agents and skills
 
 - Primary agent `product-manager`; subagents `developer`, `refactor`, `security-auditor` (defined in `.opencode/agents/`).
-- Skills in `.opencode/skills/`: `create-issue` (local issue history), `upload-issue` (publish with `gh`), `development-flow` (labels and PR lifecycle), `document-reusable-functions` (document widely reused functions in the repository wiki).
+- Skills in `.opencode/skills/`: `create-issue` (local issue history), `upload-issue` (publish with `gh`), `development-flow` (labels and PR lifecycle), `document-reusable-functions` (document widely reused functions in the repository wiki), `deploy-contabo` (X.Y.Z tags 0-99, Docker build and deploy on contabo).
 
 ## Issue and development flow
 
