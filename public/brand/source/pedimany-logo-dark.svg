@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <!-- Variante para fondos oscuros: plato blanco detrás del sello -->
+  <circle cx="256" cy="256" r="242" fill="#FFFFFF"/>
+  <circle cx="256" cy="256" r="207" fill="#FDF4EF"/>
+  <circle cx="256" cy="256" r="220" fill="none" stroke="#2A2866" stroke-width="20"/>
+  <circle cx="256" cy="256" r="199" fill="none" stroke="#DAE5EF" stroke-width="3"/>
+
+  <g transform="translate(-10 -8)" stroke="#1E2634" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Pulgar -->
+    <g transform="rotate(-40 198 350)">
+      <rect x="176" y="266" width="42" height="132" rx="21" fill="#F7D1BB" stroke-width="7"/>
+      <rect x="186" y="276" width="22" height="32" rx="11" fill="#2772AF" stroke-width="4.5"/>
+      <rect x="191" y="282" width="5" height="13" rx="2.5" fill="#FFFFFF" stroke="none"/>
+    </g>
+
+    <!-- Dedos -->
+    <rect x="170" y="168" width="38" height="148" rx="19" fill="#F7D1BB" stroke-width="7"/>
+    <rect x="212" y="140" width="38" height="176" rx="19" fill="#F7D1BB" stroke-width="7"/>
+    <rect x="254" y="162" width="38" height="154" rx="19" fill="#F7D1BB" stroke-width="7"/>
+    <rect x="296" y="194" width="36" height="122" rx="18" fill="#F7D1BB" stroke-width="7"/>
+
+    <!-- Uñas esmaltadas -->
+    <g stroke-width="4.5">
+      <rect x="177" y="181" width="24" height="34" rx="12" fill="#2772AF"/>
+      <rect x="219" y="153" width="24" height="36" rx="12" fill="#2772AF"/>
+      <rect x="261" y="175" width="24" height="34" rx="12" fill="#2772AF"/>
+      <rect x="304" y="205" width="20" height="28" rx="10" fill="#2772AF"/>
+    </g>
+    <g fill="#FFFFFF" stroke="none">
+      <rect x="182" y="189" width="5" height="11" rx="2.5"/>
+      <rect x="224" y="161" width="5" height="12" rx="2.5"/>
+      <rect x="266" y="183" width="5" height="11" rx="2.5"/>
+      <rect x="308" y="211" width="4" height="9" rx="2"/>
+    </g>
+
+    <!-- Palma y muñeca -->
+    <path d="M 168 294 L 334 294 L 334 340 C 334 370 314 388 292 396 L 292 408 C 292 416 284 422 274 422 L 228 422 C 218 422 210 416 210 408 L 210 396 C 188 388 168 370 168 340 Z" fill="#F7D1BB" stroke="none"/>
+    <path d="M 168 294 L 168 340 C 168 370 188 388 210 396 L 210 408 C 210 416 218 422 228 422 L 274 422 C 284 422 292 416 292 408 L 292 396 C 314 388 334 370 334 340 L 334 294" fill="none" stroke-width="7"/>
+
+    <!-- Frasco de esmalte -->
+    <rect x="370" y="236" width="20" height="34" rx="8" fill="#FFFFFF" stroke-width="6"/>
+    <rect x="348" y="264" width="64" height="96" rx="18" fill="#2772AF" stroke-width="7"/>
+    <rect x="355" y="190" width="50" height="56" rx="14" fill="#2A2866" stroke-width="6"/>
+    <rect x="361" y="290" width="38" height="42" rx="10" fill="#FFFFFF" stroke="none"/>
+    <rect x="367" y="302" width="26" height="18" rx="9" fill="#2772AF" stroke="none"/>
+    <rect x="355" y="277" width="7" height="29" rx="3.5" fill="#FFFFFF" stroke="none"/>
+    <rect x="362" y="200" width="7" height="20" rx="3.5" fill="#FFFFFF" stroke="none"/>
+  </g>
+</svg>

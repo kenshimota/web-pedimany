@@ -1,0 +1,33 @@
+/* Tokens de la identidad visual de Pedimany (fuente de verdad web). */
+:root {
+  color-scheme: light;
+
+  --color-navy: #2a2866;
+  --color-navy-strong: #1f1d4d;
+  --color-blue: #2772af;
+  --color-ice: #dae5ef;
+  --color-veil: #bccddc;
+  --color-ink: #1e2634;
+  --color-warm: #f7d1bb;
+  --color-warm-soft: #fdf4ef;
+  --color-plate: #ffffff;
+  --color-bg: #f8fbfd;
+  --color-surface: #ffffff;
+  --color-text-secondary: #4e5669;
+  --color-success: #2d9564;
+  --color-warning: #b47122;
+  --color-error: #9e1b3c;
+
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-card: 16px;
+  --radius-hero: 24px;
+  --radius-pill: 999px;
+
+  --focus-ring-width: 3px;
+  --focus-ring-offset: 4px;
+  --shadow-card: 0 1px 2px rgba(30, 38, 52, 0.04);
+}
